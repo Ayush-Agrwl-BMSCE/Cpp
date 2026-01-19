@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+class A
+{
+    static int count;
+    int number;
+    
+    public:
+        void get(int a)
+        {
+            number=a;
+            count++;
+        }
+        
+        friend void getcount(A);
+        
+};
+
+void getcount(A a)
+{
+    cout<<"Count: "<<a.count<<endl;
+}
+
+int A :: count;
+
+int main()
+{
+    A a,b;
+    getcount(a);
+    getcount(b);
+    
+    a.get(10);
+    // b.get(20);
+    
+    getcount(a);
+    getcount(b);
+    
+    return 0;   
+}
