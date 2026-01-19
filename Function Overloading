@@ -1,0 +1,35 @@
+#include <iostream>
+#define PI 3.14
+using namespace std;
+int volume(int s)
+{
+    return s*s*s;
+}
+
+double volume(float r, int h=1.0)
+{
+    return PI*r*r*h;
+}
+
+int volume(int l, int b, int h)
+{
+    return l*b*h;
+}
+
+int main() {
+    int side, h1, l,b,h2;
+    float rad;
+    cout<<"Enter the side length of square: ";
+    cin>>side;
+    cout<<"Volume of Square: "<<volume(side)<<endl;
+    
+    cout<<"Enter the radius or height of Cylinder: ";
+    cin>>rad;
+    cout<<"Volume of Cylinder: "<<volume(rad)<<endl;
+    
+    cout<<"Enter the sides of Rectangle: ";
+    cin>>l>>b>>h2;
+    cout<<"Volume of Rectangle: "<<volume(l,b,h2)<<endl;
+    
+    return 0;
+}
