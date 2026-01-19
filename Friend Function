@@ -1,0 +1,43 @@
+#include <iostream>
+using namespace std;
+class B;  //Neccesary
+class A
+{
+    private:
+        int x;
+    public:
+        void setdata(int i)
+        {
+            x=i;
+        }
+        
+        friend int sum(A,B);  //friend
+};
+
+class B
+{
+    private:
+        int y;
+    public:
+        void setdata(int j)
+        {
+            y=j;
+        }
+        
+        friend int sum(A,B);  //friend
+};
+
+int sum(A a, B b)
+{
+    return a.x+b.y;
+}
+
+int main()
+{
+    A a;
+    B b;
+    a.setdata(10);
+    b.setdata(20);
+    cout<<"Sum of Two number from Differ Class: "<<sum(a,b);
+    return 0;
+}
