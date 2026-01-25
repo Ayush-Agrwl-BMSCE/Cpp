@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+class Engine {
+public:
+    Engine() {
+        cout << "Engine constructor called." << endl;
+    }
+
+    ~Engine() {
+        cout << "Engine destructor called." << endl;
+    }
+};
+
+class Car {
+    Engine engine;   // Engine object as a member of Car class
+
+public:
+    Car() {
+        cout << "Car constructor called." << endl;
+    }
+
+    ~Car() {
+        cout << "Car destructor called." << endl;
+    }
+};
+
+int main() {
+    cout << "Creating Car object..." << endl;
+
+    Car myCar;   // Create Car object, which contains an Engine object
+
+    cout << "Car object created." << endl;
+    return 0;
+}
