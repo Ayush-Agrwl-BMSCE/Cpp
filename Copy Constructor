@@ -1,0 +1,41 @@
+// A reference variable has been used as an argument to the copy constructor.
+// We cannot pass the argument by value to a copy constructor.
+
+#include <iostream>
+using namespace std;
+
+class B {
+private:
+    int m, n;
+
+public:
+    // Parameterized constructor
+    B(int m1, int n1) {
+        m = m1;
+        n = n1;
+    }
+
+    // Copy constructor
+    B(const B &p3) {
+        m = p3.m;
+        n = p3.n;
+    }
+
+    int getm() {
+        return m;
+    }
+
+    int getn() {
+        return n;
+    }
+};
+
+int main() {
+    B p1(5, 10);   // Calling parameterized constructor
+    B p2 = p1;    // Calling copy constructor
+
+    cout << "p1.m = " << p1.getm() << ", p1.n = " << p1.getn();
+    cout << "\np2.m = " << p2.getm() << ", p2.n = " << p2.getn();
+
+    return 0;
+}
