@@ -1,0 +1,59 @@
+// Shallow Copy 
+
+#include <iostream>
+using namespace std;
+
+class MyClass {
+public:
+    int *x;
+
+    MyClass(int val) {
+        x = new int(val);
+    }
+
+    // Copy constructor (SHALLOW COPY)
+    MyClass(const MyClass &obj) {
+        x = obj.x;   // ❌ copies address only
+    }
+};
+
+int main() {
+    MyClass obj1(10);
+    MyClass obj2 = obj1;
+
+    *obj2.x = 20;
+
+    cout << *obj1.x << " " << *obj2.x;
+    return 0;
+}
+
+
+
+// Deep Copy 
+
+#include <iostream>
+using namespace std;
+
+class MyClass {
+public:
+    int *x;
+
+    MyClass(int val) {
+        x = new int(val);
+    }
+
+    // Copy constructor (DEEP COPY)
+    MyClass(const MyClass &obj) {
+        x = new int(*obj.x);   // ✅ allocate new memory
+    }
+};
+
+int main() {
+    MyClass obj1(10);
+    MyClass obj2 = obj1;
+
+    *obj2.x = 20;
+
+    cout << *obj1.x << " " << *obj2.x;
+    return 0;
+}
