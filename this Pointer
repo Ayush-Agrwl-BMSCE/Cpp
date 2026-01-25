@@ -1,0 +1,36 @@
+//Ex: The function calling A.max() set the pointer this to the address of the object A.(Available only in non-static member functions)
+
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    int age;
+
+    Person& greater(Person& x) {
+        if (x.age > age) {
+            return x;        // return the argument object
+        } else {
+            return *this;    // return the invoking (calling) object
+        }
+    }
+
+    void display() const {
+        cout << "Age: " << age << endl;
+    }
+};
+
+int main() {
+    Person A, B;
+
+    A.age = 25;
+    B.age = 30;
+
+    Person max;          //Person& max = A.greater(B);
+    max= A.greater(B);
+
+    cout << "The person with the greater age has: ";
+    max.display();
+
+    return 0;
+}
