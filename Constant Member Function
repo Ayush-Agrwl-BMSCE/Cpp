@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+class ClassA {
+public:
+    int x;
+
+    void displayX() const {
+        cout << "Value of x: " << x << endl;
+    }
+};
+
+int main() {
+    const ClassA constObject = {42};  // const object
+
+    // constObject.x = 10;   ❌ NOT allowed [(const object) can't modify the data value]
+
+    constObject.displayX();           // ✅ allowed
+
+    return 0;
+}
