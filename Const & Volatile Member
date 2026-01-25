@@ -1,0 +1,26 @@
+#include <iostream>
+using namespace std;
+
+class MyClass {
+public:
+    void nonConstFunc() {
+        cout << "Non-const function called." << endl;
+    }
+
+    void constFunc() const {
+        cout << "Const function called." << endl;
+    }
+};
+
+int main() {
+    MyClass obj;             // Non-const object
+    const MyClass constObj;  // Const object
+
+    obj.nonConstFunc();   // Allowed (non-const object calling non-const function)
+    obj.constFunc();      // Allowed (non-const object calling const function)
+
+    // constObj.nonConstFunc();  // Error: can't call non-const function on const object
+    constObj.constFunc();       // Allowed (const object calling const function)
+    
+    return 0;
+}
