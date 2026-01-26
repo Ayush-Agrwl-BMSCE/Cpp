@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    // Declare an array
+    int v[3] = {56, 100, 75};
+
+    // Declare pointer variable
+    int* ptr;
+
+    // Assign the address of v[0] to ptr
+    ptr = v;
+
+    for (int i = 0; i < 3; i++)
+    {
+        cout << "Value at ptr = " << ptr << "\n";
+        cout << "Value at *ptr = " << *ptr << "\n\n";
+
+        // Increment pointer ptr by 1
+        ptr++;
+    }
+
+    return 0;
+}
