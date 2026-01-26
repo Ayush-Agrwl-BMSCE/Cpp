@@ -1,0 +1,29 @@
+#include <iostream>
+
+// Base class
+class Animal {
+public:
+    // Virtual function (Work with base class pointers/references, Allow different behavior for same function call)
+    virtual void eat() {
+        std::cout << "The animal is eating..." << std::endl;
+    }
+};
+
+// Derived class
+class Dog : public Animal {
+public:
+    // Overriding the base class function
+    void eat() override {
+        std::cout << "The dog is eating bones..." << std::endl;
+    }
+};
+
+int main() {
+    // Create an instance of the derived class
+    Dog dog;
+
+    // Call the overridden function
+    dog.eat();
+
+    return 0;
+}
